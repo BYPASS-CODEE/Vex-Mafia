@@ -1,0 +1,11 @@
+{
+  "name": "vex-mafia",
+  "version": "8.0.3",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "node-edge-tts": "1.2.12"
+  }
+}

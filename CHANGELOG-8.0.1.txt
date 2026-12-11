@@ -1,0 +1,24 @@
+VEX MAFIA 8.0.1 — AI memory isolation and cleanup
+
+- Every AI request is tagged with roomId, gameId, and a unique requestId.
+- Chat and history records are tagged with both roomId and gameId.
+- Client and Netlify function reject untagged, stale, other-room, and other-game history records.
+- Netlify AI function remains stateless: it does not persist conversation memory between requests.
+- AI responses are discarded if the room, game, day, phase, or stage changed while the request was in flight.
+- AI timers and local bot scheduling state are reset when switching rooms or when a game ends.
+- AI-related room history, public chat, and private Mafia chat are deleted when a game ends.
+- Added explicit Leave Room / Leave Game controls. If the host leaves an active game, that game ends and its AI memory is cleared. If a non-host leaves while other human players remain, the match continues and its shared memory is retained for those remaining players; it is cleared when the match ends or the last human leaves.
+
+Validation performed: JavaScript syntax checks, HTML parser check, ZIP integrity check, and a mocked Netlify-function isolation test covering two rooms, old game IDs, and untagged records. Live Firebase, external AI provider, multi-browser gameplay, and production Netlify deployment were not tested.
+
+
+VEX MAFIA 8.0.2 — strict request-snapshot isolation
+
+- AI prompt construction now reads a fresh Firebase snapshot for the captured roomId + gameId; caller-provided cached chat/player arrays are no longer used as the source of memory.
+- Every chat/history item must already carry the exact roomId and gameId before it can enter an AI prompt; records are never relabeled as belonging to the current game.
+- Public chat messages now explicitly store phase, stage, channel, and type metadata.
+- Added no-cache request/response headers at the browser, Netlify function, and AI-provider request layers.
+- Netlify function validates requestId against roomId + gameId and logs only isolation metadata/counts (never chat text).
+- AI requests remain stateless: each provider call contains only a fresh system instruction and one user payload, with no prior assistant turns or provider thread ID.
+
+Validation performed for 8.0.2: JavaScript syntax checks, mocked Netlify function tests for cross-room/cross-game/untagged history filtering, and ZIP integrity check. Live Firebase, Dahl provider, and multi-browser production testing remain unverified.

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10070d"><meta name="description" content="VEX MAFIA؛ بازی آنلاین مافیای فارسی با اتاق‌های خصوصی، بازیکنان هوشمند و شش تم رنگی."><title>VEX MAFIA 8.0 | شهر مافیا</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="shell">
+<header class="top"><div class="brand"><span class="mark">V</span><div><h1>VEX MAFIA</h1><p>اتاق خصوصی · نبرد ذهن‌ها · بازی فارسی</p></div></div><span class="pill"><span class="pill-star" aria-hidden="true">✦</span> نسخه ۸.۰ · تجربه شبانه</span></header>
+<section id="setup" class="panel setup-panel">
+ <div class="setup-hero">
+  <div class="setup-hero-copy">
+   <div class="section-kicker">THE CITY IS WATCHING</div>
+   <h2>شهر در سکوت است؛ نوبت توست</h2>
+   <p class="muted">به VEX MAFIA خوش آمدی؛ جایی که هر کلمه می‌تواند سرنخ باشد و هر تصمیم، مسیر بازی را عوض کند. اتاقت را بساز و وارد شب شو.</p>
+   <div class="hero-stats" aria-label="ویژگی‌های بازی">
+    <div class="hero-stat"><strong>۷ / ۱۰ / ۱۲</strong><span>ظرفیت اتاق</span></div>
+    <div class="hero-stat"><strong>۶ رنگ</strong><span>تم قابل انتخاب</span></div>
+    <div class="hero-stat"><strong>AI</strong><span>بازیکنان هوشمند</span></div>
+   </div>
+  </div>
+  <div class="setup-hero-art" aria-hidden="true">
+   <div class="hero-orbit hero-orbit-one"></div><div class="hero-orbit hero-orbit-two"></div>
+   <div class="hero-moon"></div><div class="hero-seal">V</div>
+   <div class="hero-city"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="hero-art-label"><span class="hero-live-dot"></span> NIGHT PROTOCOL</div>
+  </div>
+ </div>
+ <div class="setup-content">
+  <div class="setup-controls">
+   <div class="theme-picker" id="themePicker">
+    <div class="theme-picker-head"><div><span class="eyebrow">PERSONALIZE YOUR TABLE</span><h3>رنگ میز بازی</h3><p class="muted">تم دلخواهت را انتخاب کن؛ این تغییر فقط در مرورگر خودت ذخیره می‌شود.</p></div><span class="theme-preview-mark" aria-hidden="true">✦</span></div>
+    <div class="theme-options" role="group" aria-label="انتخاب رنگ تم">
+     <button type="button" class="theme-option selected" data-theme-choice="red" aria-pressed="true"><span class="theme-swatch swatch-red"></span><span>قرمز</span><small>پیش‌فرض</small></button>
+     <button type="button" class="theme-option" data-theme-choice="purple" aria-pressed="false"><span class="theme-swatch swatch-purple"></span><span>بنفش</span></button>
+     <button type="button" class="theme-option" data-theme-choice="blue" aria-pressed="false"><span class="theme-swatch swatch-blue"></span><span>آبی</span></button>
+     <button type="button" class="theme-option" data-theme-choice="green" aria-pressed="false"><span class="theme-swatch swatch-green"></span><span>سبز</span></button>
+     <button type="button" class="theme-option" data-theme-choice="black" aria-pressed="false"><span class="theme-swatch swatch-black"></span><span>مشکی</span></button>
+     <button type="button" class="theme-option" data-theme-choice="gold" aria-pressed="false"><span class="theme-swatch swatch-gold"></span><span>طلایی</span></button>
+    </div>
+   </div>
+   <div class="setup-fields">
+    <div class="setup-field"><label for="playerName">نام بازیکن</label><input id="playerName" maxlength="16" placeholder="نامی برای ورود به شهر انتخاب کن"></div>
+    <div class="setup-field"><label>ظرفیت اتاق</label><div id="roomSizeChoices" class="circle-options"><button type="button" class="circle-choice" data-size="7" aria-pressed="false"><strong>۷</strong><small>نفره</small></button><button type="button" class="circle-choice selected" data-size="10" aria-pressed="true"><strong>۱۰</strong><small>نفره</small></button><button type="button" class="circle-choice" data-size="12" aria-pressed="false"><strong>۱۲</strong><small>نفره</small></button></div><select id="roomSize" class="hidden" aria-hidden="true" tabindex="-1"><option value="7">7</option><option value="10" selected>10</option><option value="12">12</option></select></div>
+   </div>
+  </div>
+  <aside class="setup-launch-card">
+   <span class="launch-kicker">ROOM CONTROL</span>
+   <div class="launch-icon" aria-hidden="true"><span></span><span></span><span></span></div>
+   <h3>میز بازی را بچین</h3>
+   <p class="muted">اتاق تازه بساز و دوستانت را دعوت کن، یا با کد اتاق به بازی دیگران بپیوند.</p>
+   <div class="actions"><button type="button" id="createBtn" class="primary">ساخت اتاق جدید <span aria-hidden="true">↗</span></button></div>
+   <div class="launch-divider"><span>یا ورود با کد</span></div>
+   <div class="join"><input id="roomCode" maxlength="6" placeholder="کد ۶ رقمی اتاق" inputmode="text" autocomplete="off"><button type="button" id="joinBtn">ورود به اتاق</button></div>
+   <div class="launch-foot"><span class="launch-foot-dot"></span> اتاق‌های خصوصی · بازی گروهی فارسی</div>
+  </aside>
+ </div>
+ <p id="setupMsg" class="msg setup-message" aria-live="polite"></p>
+ 
+ <!-- بخش نقش‌ها با عکس -->
+ <div class="roles-display" id="rolesDisplay">
+  <div class="section-kicker">ROLES IN THE GAME</div>
+  <h3>نقش‌های بازی</h3>
+  <div class="roles-grid" id="publicRolesGrid"></div>
+ </div>
+
+</section>
+<section id="lobby" class="panel lobby-panel hidden"><div class="row between"><h2>اتاق انتظار</h2><span class="roomtag">کد: <b id="roomLabel"></b></span></div><p class="muted">کد اتاق را برای بازیکن دوم بفرست.</p><div id="lobbyPlayers" class="players"></div><button type="button" id="startBtn" class="primary wide">شروع بازی و تکمیل ظرفیت با ربات‌ها</button><button type="button" id="leaveLobbyBtn" class="secondary wide">خروج از اتاق</button><p id="lobbyMsg" class="msg"></p></section>
+<section id="game" class="game-layout hidden"><div class="gamehead panel"><div><span class="eyebrow" id="phase">روز ۱</span><h2 id="statusTitle">بحث و بررسی</h2></div><div class="row" style="align-items:center;gap:10px"><span class="roomtag">اتاق <b id="gameRoom"></b></span><button type="button" id="leaveGameBtn" class="secondary">خروج از بازی</button></div></div>
+<div class="panel turn-panel"><span class="eyebrow">نوبت فعلی</span><div id="currentSpeaker" class="current-speaker">در انتظار شروع بازی</div><p id="turnDetail" class="muted">ترتیب صحبت به‌صورت چرخشی تغییر می‌کند.</p></div>
+<div class="panel"><h3>بازیکنان</h3><div id="playersGrid" class="players-grid"></div></div>
+<div class="panel rolebox"><div><span class="eyebrow">نقش محرمانه شما</span><h2 id="myRole">—</h2><p id="roleDesc" class="muted"></p><p id="privateInfo" class="private"></p></div><span class="lock">🔒</span></div>
+<div class="panel"><h3>گفت‌وگو</h3><div id="chat" class="chat"></div><p id="activityStatus" class="activity-status hidden" aria-live="polite"></p><div class="sendrow"><input id="chatInput" maxlength="220" placeholder="پیامت را بنویس..."><button type="button" id="voiceBtn" class="voice-btn" aria-label="شروع تایپ صوتی" title="تبدیل گفتار به متن">🎙️</button><button type="button" id="sendBtn" class="primary">ارسال چت</button></div><div class="voice-review"><button type="button" id="voiceConfirmBtn" class="secondary" disabled>تأیید متن</button><label class="tts-voice-label" for="ttsVoice">صدای خواندن پیام:</label><select id="ttsVoice" class="tts-voice-select"><option value="auto">خودکار بر اساس بازیکن</option><option value="fa-IR-FaridNeural">مردانه – فرید</option><option value="fa-IR-DilaraNeural">زنانه – دیلارا</option></select><button type="button" id="autoReadToggle" class="auto-read-toggle" aria-pressed="false">🔇 پخش خودکار: خاموش</button><span id="voiceStatus" class="voice-status" aria-live="polite">برای نوشتن با صدا، دکمه میکروفون را بزن.</span></div><div id="speechControls" class="speech-controls"></div></div>
+<div class="panel" id="actionPanel"><h3 id="actionTitle">رأی‌گیری روز</h3><p id="actionHint" class="muted">به کسی که مشکوک هستی رأی بده.</p><div id="voteChoices" class="votechoices"></div><button type="button" id="actionBtn" class="primary wide">ثبت انتخاب</button><p id="voteMsg" class="msg"></p><button type="button" id="advanceBtn" class="secondary wide hidden">رفتن به مرحله بعد (میزبان)</button></div>
+<div class="panel"><h3>وضعیت بازی</h3><p id="gameNotice" class="muted">بازی ادامه دارد.</p></div></section>
+<footer><strong>VEX MAFIA 8.0</strong><span> · هر حرف یک سرنخ، هر رأی یک تصمیم</span></footer></main><script>
+(function(){
+ const wrap=document.getElementById('roomSizeChoices');
+ const select=document.getElementById('roomSize');
+ if(!wrap||!select)return;
+ wrap.addEventListener('click',function(event){
+  const button=event.target.closest('button[data-size]');
+  if(!button||!wrap.contains(button))return;
+  const size=button.dataset.size==='12'?'12':button.dataset.size==='7'?'7':'10';
+  select.value=size;
+  wrap.querySelectorAll('button[data-size]').forEach(function(item){
+   const active=item===button;
+   item.classList.toggle('selected',active);
+   item.setAttribute('aria-pressed',active?'true':'false');
+  });
+ });
+})();
+window.addEventListener('unhandledrejection',function(event){
+ const box=document.getElementById('setupMsg');
+ if(box)box.textContent='خطای اجرای برنامه: '+(event.reason?.message||event.reason||'خطای ناشناخته');
+});
+window.addEventListener('error',function(event){
+ const box=document.getElementById('setupMsg');
+ if(box && event.message)box.textContent='خطای بارگذاری برنامه: '+event.message;
+});
+(function(){
+ const btn=document.getElementById('createBtn');
+ if(!btn)return;
+ let uiBusy=false;
+ btn.addEventListener('click',async function(){
+  if(uiBusy)return;
+  uiBusy=true;btn.disabled=true;btn.textContent='در حال بارگذاری...';
+  const box=document.getElementById('setupMsg');
+  try{
+   const app=await import('./app.js');
+   if(typeof app.createRoom!=='function')throw new Error('تابع ساخت اتاق در app.js پیدا نشد.');
+   await app.createRoom();
+  }catch(error){
+   console.error('Create room UI error',error);
+   if(box)box.textContent='برنامه یا اتصال Firebase بارگذاری نشد: '+(error?.message||error);
+  }finally{uiBusy=false;btn.disabled=false;if(btn.textContent==='در حال بارگذاری...')btn.textContent='ساخت اتاق';}
+ });
+})();
+
+// ساخت داینامیک کارت‌های نقش با عکس
+document.addEventListener("DOMContentLoaded", () => {
+    const roles = [
+      { name: "پدرخوانده", img: "assets/roles/godfather.webp", mafia: true, desc: "رییس همه مافیاها؛ دستور نهایی قتل در شب را صادر می‌کند. استعلام کارآگاه برای پدرخوانده اشتباه (منفی) اعلام می‌شود." },
+      { name: "دکتر لکتر", img: "assets/roles/lecter.webp", mafia: true, desc: "هر شب یک عضو مافیا را از شلیک نجات می‌دهد؛ خودش را فقط یک بار می‌تواند نجات دهد." },
+      { name: "مافیا ساده", img: "assets/roles/mafia.webp", mafia: true, desc: "در طول شب بیدار شده و دیگر مافیاها را می‌شناسد و در روز تلاش می‌کند با رأی‌گیری یک شهروند را حذف کند." },
+      { name: "دکتر", img: "assets/roles/doctor.webp", mafia: false, desc: "هر شب یک نفر را از شلیک مافیا نجات می‌دهد؛ خودش را فقط یک بار می‌تواند نجات دهد." },
+      { name: "کارآگاه", img: "assets/roles/detective.webp", mafia: false, desc: "در شب یک نفر را انتخاب می‌کند تا هویتش را بفهمد. اگر پدرخوانده باشد، راوی جواب منفی می‌دهد." },
+      { name: "جان‌سخت", img: "assets/roles/hardtarget.webp", mafia: false, desc: "اولین شلیک مافیا زرهش را از بین می‌برد اما زنده می‌ماند؛ سه بار می‌تواند نقش حذف‌شده‌ها را استعلام کند." },
+      { name: "حرفه‌ای", img: "assets/roles/professional.webp", mafia: false, desc: "می‌تواند به مافیا شلیک کند. شلیک اشتباه به شهروند خودش را می‌کشد و دکتر نجاتش نمی‌دهد. یک جلیقه دارد که یک بار از تیر نجات می‌دهد." },
+      { name: "روان‌پزشک", img: "assets/roles/psychologist.webp", mafia: false, desc: "هر شب یک بازیکن را انتخاب می‌کند تا روز بعد حق صحبت نداشته باشد." },
+      { name: "شهروند ساده", img: "assets/roles/citizen.webp", mafia: false, desc: "با تحلیل و رأی‌گیری مافیا را پیدا کن." }
+    ];
+    
+    const grid = document.getElementById("publicRolesGrid");
+    if(grid) {
+      grid.innerHTML = roles.map(r => `
+        <div class="role-card ${r.mafia ? 'mafia-card' : 'town-card'}">
+          <div class="role-header">
+            <img src="${r.img}" alt="${r.name}" class="role-card-img" loading="lazy" decoding="async" onerror="this.style.display='none'">
+            <h4>${r.name}</h4>
+          </div>
+          <p>${r.desc}</p>
+        </div>
+      `).join("");
+    }
+  });
+</script>
+<script type="module" src="app.js"></script></body></html>
